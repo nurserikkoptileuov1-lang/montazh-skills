@@ -28,6 +28,8 @@ const open = async () => {
   p.on('pageerror', e => console.error('Ошибка на странице:', e.message));
   await p.goto('file://' + path.resolve('video.html'), { waitUntil: 'networkidle0' });
   await p.evaluate(() => document.fonts.ready);
+  // один пиксель в углу всегда прозрачный: иначе сплошные кадры Chrome пишет без альфы, формат PNG меняется посреди ролика и ffmpeg падает
+  await p.addStyleTag({ content: 'body{clip-path:polygon(0 0,100% 0,100% calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 100%,0 100%)}' });
   return p;
 };
 const page = await open();

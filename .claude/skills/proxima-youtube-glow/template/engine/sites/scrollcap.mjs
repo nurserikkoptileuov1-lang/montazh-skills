@@ -7,7 +7,7 @@ const sc = { n: +N, k: JSON.parse(KEYS) };
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const Y = t => { const k = sc.k; if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) { const [a, ya] = k[i - 1], [b, yb] = k[i]; return ya + (yb - ya) * eio((t - a) / (b - a)); } return k.at(-1)[1]; };
 const out = `engine/frames/br2/${NAME}`; fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-const br = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 0, args: ['--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars'] });
+const br = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 0, args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars'] });
 const p = (await br.pages())[0]; await p.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
 await p.evaluateOnNewDocument(() => { let vt = 0; const q = []; performance.now = () => vt; const D0 = Date.now(); Date.now = () => D0 + vt;
   window.requestAnimationFrame = f => { q.push(f); return q.length }; window.cancelAnimationFrame = () => {};

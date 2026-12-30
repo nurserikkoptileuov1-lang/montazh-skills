@@ -25,7 +25,7 @@ const S = {
 };
 const sc = S[NAME]; if (!sc) throw new Error('нет сцены ' + NAME);
 const out = `engine/frames/br2/${NAME}`; fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-const br = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 0, args: ['--allow-file-access-from-files', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const br = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 0, args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--allow-file-access-from-files', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const p = (await br.pages())[0]; await p.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
 p.on('pageerror', e => console.log('err', e.message));
 await p.goto('file://' + path.resolve(PG), { waitUntil: 'networkidle0', timeout: 120000 });

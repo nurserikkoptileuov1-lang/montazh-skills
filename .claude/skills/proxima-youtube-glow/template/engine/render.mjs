@@ -17,7 +17,7 @@ const ENC = ['-c:v', 'libx264', '-preset', HD ? 'veryfast' : 'medium', '-crf', H
 
 const open = async () => {
   const br = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 900000,
-    args: ['--allow-file-access-from-files', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--force-color-profile=srgb'] });
+    args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--allow-file-access-from-files', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--force-color-profile=srgb'] });
   const p = (await br.pages())[0];
   await p.setViewport({ width: 1920, height: 1080, deviceScaleFactor: HD ? 1 : 2 });
   p.on('pageerror', er => console.error('Ошибка на странице:', er.message));

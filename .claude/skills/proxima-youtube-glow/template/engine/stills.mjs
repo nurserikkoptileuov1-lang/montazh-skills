@@ -5,7 +5,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { CHROME } from './chrome.mjs';
 const [html, out, ...ts] = process.argv.slice(2);
-const br = await puppeteer.launch({ headless: true, executablePath: CHROME, args: ['--allow-file-access-from-files'] });
+const br = await puppeteer.launch({ headless: true, executablePath: CHROME, args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--allow-file-access-from-files'] });
 const p = (await br.pages())[0];
 await p.setViewport({ width: 1920, height: 1080 });
 p.on('pageerror', e => console.error('Ошибка:', e.message));
