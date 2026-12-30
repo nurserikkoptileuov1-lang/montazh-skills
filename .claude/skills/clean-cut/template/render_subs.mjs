@@ -12,7 +12,7 @@ if (!CHROME) { console.error('Не нашёл Google Chrome. Установи е
 const { duration, subs } = JSON.parse(fs.readFileSync('work/subs.json', 'utf8'));
 fs.mkdirSync('work/subframes', { recursive: true }); fs.mkdirSync('out', { recursive: true });
 
-const browser = await puppeteer.launch({ headless: true, executablePath: CHROME, args: ['--allow-file-access-from-files'] });
+const browser = await puppeteer.launch({ headless: true, executablePath: CHROME, args: [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--allow-file-access-from-files'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920 });
 await page.goto('file://' + path.resolve('subs.html'), { waitUntil: 'networkidle0' });

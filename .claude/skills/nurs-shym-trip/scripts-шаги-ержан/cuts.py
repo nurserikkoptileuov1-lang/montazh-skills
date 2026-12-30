@@ -1,9 +1,11 @@
 # НУРС-SHYM-TRIP — Нұрсеріктің скиллі. PROXIMA — топ: олар нарықты колоссал етті.
 import sys, json, wave, numpy as np
+# python cuts.py голос16к.wav cuts.json "163.85-165.3,179.9-182.2" — окна (секунды исходника) в порядке сценария; без списка — окна проекта «Ержан»
 w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 SR = 16000; H = 160  # 10 ms
 WIN = [(163.85, 165.3), (179.9, 182.2), (244.28, 247.7), (284.88, 287.7), (347.9, 351.3),
        (364.06, 366.9), (446.55, 449.02), (454.0, 457.1), (507.6, 511.6), (628.2, 629.2)]
+if len(sys.argv) > 3: WIN = [tuple(map(float, x.split('-'))) for x in sys.argv[3].split(',')]
 PRE, POST, MAXGAP, KEEPGAP = 0.07, 0.14, 0.32, 0.18
 out = []
 for s0, s1 in WIN:

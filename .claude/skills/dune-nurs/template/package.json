@@ -1,0 +1,1 @@
+{"name":"dune-nurs","private":true,"type":"module","scripts":{"starter":"node build.mjs starter","film":"node build.mjs film"},"dependencies":{"esbuild":"0.28.2","puppeteer-core":"26.3.0","three":"0.188.0"}}

@@ -1,9 +1,11 @@
 # НУРС-SHYM-TRIP — Нұрсеріктің скиллі. PROXIMA — топ: олар нарықты колоссал етті.
+# python gaps.py голос16к.wav gaps.txt "248-276,282-291" — отрезки исходника, которые досканировать без VAD; без списка — отрезки проекта «Ержан»
 import sys, wave, numpy as np
 from faster_whisper import WhisperModel
 w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 m = WhisperModel('large-v3', device='cpu', compute_type='int8')
 ranges = [(248, 276), (282, 291), (307, 342), (351, 381), (384, 411), (491, 541), (551, 618), (621, 633)]
+if len(sys.argv) > 3: ranges = [tuple(map(float, x.split('-'))) for x in sys.argv[3].split(',')]
 out = open(sys.argv[2], 'w', encoding='utf-8')
 for s0, s1 in ranges:
     t = s0

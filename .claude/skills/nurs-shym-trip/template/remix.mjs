@@ -7,8 +7,10 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 const [html, vin, vout] = process.argv.slice(2);
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const browser = await puppeteer.launch({ headless: true, executablePath: CHROME, args: ['--allow-file-access-from-files', '--disable-web-security'] });
+const CHROME = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(f => f && fs.existsSync(f));
+if (!CHROME) { console.error('Не нашёл Google Chrome. Установи его с google.com/chrome и запусти снова.'); process.exit(1); }
+const browser = await puppeteer.launch({ headless: true, executablePath: CHROME, args: ['--allow-file-access-from-files', '--disable-web-security', ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [])] });
 const p = await browser.newPage();
 await p.setViewport({ width: 1080, height: 1920 });
 await p.goto('file:///' + path.resolve(html).replace(/\\/g, '/'), { waitUntil: 'networkidle0' });

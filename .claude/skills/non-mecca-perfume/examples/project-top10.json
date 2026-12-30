@@ -1,0 +1,206 @@
+{
+ "video": "source.mp4",
+ "title": "топ 10:",
+ "count": 10,
+ "text_color": [
+  38,
+  30,
+  24
+ ],
+ "bottle": {
+  "x": 540,
+  "top": 1105,
+  "height": 305
+ },
+ "list": {
+  "x": 72,
+  "y": 204,
+  "row": 97,
+  "icon": 85
+ },
+ "items": [
+  {
+   "photo": "layton",
+   "lines": [
+    "PARFUMS DE",
+    "MARLY LAYTON"
+   ],
+   "in": 1.1,
+   "fly": 6.15,
+   "place": 7
+  },
+  {
+   "photo": "ombre",
+   "lines": [
+    "LOUIS VUITTON",
+    "OMBRE NOMADE"
+   ],
+   "in": 7.35,
+   "fly": 14.12,
+   "place": 2
+  },
+  {
+   "photo": "lightblue",
+   "lines": [
+    "DOLCE & GABBANA",
+    "LIGHT BLUE"
+   ],
+   "in": 14.87,
+   "fly": 20.0,
+   "place": 10
+  },
+  {
+   "photo": "matsukita",
+   "lines": [
+    "CLIVE CHRISTIAN",
+    "MATSUKITA"
+   ],
+   "in": 20.77,
+   "fly": 32.3,
+   "place": 5
+  },
+  {
+   "photo": "badboy",
+   "lines": [
+    "HERRERA",
+    "BAD BOY"
+   ],
+   "in": 33.07,
+   "fly": 38.62,
+   "place": 9
+  },
+  {
+   "photo": "aventus",
+   "lines": [
+    "CREED AVENTUS"
+   ],
+   "in": 39.37,
+   "fly": 47.2,
+   "place": 3
+  },
+  {
+   "photo": "maracuja",
+   "lines": [
+    "MAISON CRIVELLI",
+    "OUD MARACUJA"
+   ],
+   "in": 48.17,
+   "fly": 49.98,
+   "place": 6
+  },
+  {
+   "photo": "baccarat",
+   "lines": [
+    "BACCARAT",
+    "ROUGE 540"
+   ],
+   "in": 50.87,
+   "fly": 59.88,
+   "place": 4
+  },
+  {
+   "photo": "lemale",
+   "lines": [
+    "JEAN PAUL GAULTIER",
+    "LE MALE ELIXIR"
+   ],
+   "in": 60.7,
+   "fly": 66.95,
+   "place": 8
+  },
+  {
+   "photo": "sauvage",
+   "lines": [
+    "DIOR SAUVAGE"
+   ],
+   "in": 68.23,
+   "fly": 81.78,
+   "place": 1
+  }
+ ],
+ "cut": 83.8,
+ "final": [
+  {
+   "from": 83.8,
+   "to": 86.62,
+   "rows": [
+    [
+     [
+      "ал",
+      83.8
+     ],
+     [
+      "бұл",
+      84.0
+     ],
+     [
+      "парфюмдардың",
+      84.22
+     ]
+    ],
+    [
+     [
+      "арабский",
+      84.96
+     ],
+     [
+      "альтернативаларын",
+      85.4
+     ]
+    ]
+   ]
+  },
+  {
+   "from": 86.68,
+   "to": 87.95,
+   "rows": [
+    [
+     [
+      "тікелей",
+      86.68
+     ],
+     [
+      "Меккеден",
+      87.03
+     ]
+    ],
+    [
+     [
+      "алғыңыз",
+      87.38
+     ],
+     [
+      "келсе,",
+      87.7
+     ]
+    ]
+   ]
+  },
+  {
+   "from": 88.0,
+   "to": 99,
+   "rows": [
+    [
+     [
+      "біздің",
+      88.0
+     ],
+     [
+      "директке",
+      88.48
+     ]
+    ],
+    [
+     [
+      "хабарласыңыздар",
+      88.96
+     ]
+    ]
+   ]
+  }
+ ],
+ "music": {
+  "style": "lofi",
+  "below_voice_db": 17.5
+ }
+}

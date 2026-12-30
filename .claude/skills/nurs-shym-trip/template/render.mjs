@@ -16,7 +16,8 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 if (!CHROME) { console.error('Не нашёл Google Chrome. Установи его с google.com/chrome и запусти снова.'); process.exit(1); }
 const browser = await puppeteer.launch({ headless: true, executablePath: CHROME, protocolTimeout: 900000,
   args: ['--allow-file-access-from-files', '--disable-web-security', '--disable-background-timer-throttling',
-    '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'] });
+    '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [])] });   // облако Claude: Linux
 const open = async () => {
   const p = await browser.newPage();
   await p.setViewport({ width: 1080, height: 1920 });
